@@ -90,7 +90,7 @@ function Hero() {
         className="pointer-events-none absolute inset-x-0 -top-10 -z-10 mx-auto h-80 max-w-2xl rounded-full bg-[radial-gradient(closest-side,rgb(249_115_22/0.28),rgb(225_29_72/0.12)_55%,transparent)] blur-2xl"
       />
       <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-red/20 bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-widest text-red-dark shadow-sm backdrop-blur">
-        <span className="h-1.5 w-1.5 rounded-full bg-[image:var(--grad-brand)]" /> DA 50+ backlinks · Free with our badge
+        <span className="h-1.5 w-1.5 rounded-full bg-[image:var(--grad-brand)]" /> DA 50+ backlinks · Free to enter
       </span>
       <h1 className="headline text-5xl sm:text-7xl">
         Battle for{" "}
@@ -349,32 +349,15 @@ function Pricing() {
     <section id="pricing" className="mx-auto mt-24 max-w-5xl scroll-mt-20 px-4">
       <p className="text-gradient mx-auto w-fit text-center text-xs font-bold uppercase tracking-widest">Pricing</p>
       <h2 className="headline mt-2 text-center text-4xl sm:text-5xl">
-        Two ways to get <span className="text-gradient">your seat</span>
+        Skip qualifying, get <span className="text-gradient">your seat</span>
       </h2>
       <p className="mx-auto mt-3 max-w-lg text-center text-muted">
-        Both get you straight into the bracket. Neither adds a single vote inside a match.
+        Straight into the bracket. It never adds a single vote inside a match.
       </p>
 
-      <div className="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
-        <div className="card flex flex-col p-6">
-          <p className="font-display text-2xl font-extrabold">Badge + share</p>
-          <p className="mt-1 text-sm text-muted">Help spread the word, get your seat.</p>
-          <p className="mt-4 font-display text-4xl font-extrabold">$0</p>
-          <ul className="mt-5 flex flex-1 flex-col gap-2 text-sm">
-            <li><Check />Add our badge to your site</li>
-            <li><Check />Share 2 public posts about us</li>
-            <li><Check />Seat in every tournament while the badge is live</li>
-          </ul>
-          <Link href="/join?plan=badge" className="btn mt-6 bg-red text-white">
-            Add the badge →
-          </Link>
-        </div>
-
+      <div className="mx-auto mt-10 max-w-md">
         <div className="relative flex flex-col overflow-hidden rounded-[0.875rem] bg-dark-gradient p-6 text-white shadow-[0_24px_60px_-24px_rgb(234_88_12/0.6)] ring-1 ring-white/10">
           <span aria-hidden="true" className="line-gradient absolute inset-x-0 top-0" />
-          <span className="absolute right-4 top-4 rounded-full bg-[image:var(--grad-brand)] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow">
-            Most popular
-          </span>
           <p className="headline text-2xl">Guaranteed spot</p>
           <p className="mt-1 text-sm text-white/70">No badge, no posts. Just play.</p>
           <p className="mt-4 font-display text-4xl font-extrabold">$29</p>
@@ -393,7 +376,7 @@ function Pricing() {
       </div>
 
       <p className="mt-6 text-center text-sm text-muted">
-        Not ready for either?{" "}
+        Not ready to pay?{" "}
         <Link href="/join" className="font-semibold underline">
           Join free and try to get voted in
         </Link>
@@ -408,11 +391,11 @@ function Pricing() {
 const FAQ = [
   {
     q: "Is it really free?",
-    a: "Yes. Add our badge to your site and share 2 posts about us, and you get a seat in the bracket for free. Don't want the badge? Pay $29 for a guaranteed spot in one tournament. Voting is always free.",
+    a: "Yes. Entering is free: your site gets a brand page and goes on the qualifying list, where the most-voted brands win seats in the bracket. Want to skip qualifying? Pay $29 for a guaranteed spot in one tournament. Voting is always free.",
   },
   {
     q: "How does a tournament work?",
-    a: "16 brands get a seat in the bracket: badge and paid brands first, then the most-voted free entries. Then it's knockout: round of 16, quarterfinals, semifinals, final. Each matchup runs for a set time, and the brand with more votes moves on.",
+    a: "16 brands get a seat in the bracket: guaranteed spots first, then the most-voted free entries. Then it's knockout: round of 16, quarterfinals, semifinals, final. Each matchup runs for a set time, and the brand with more votes moves on.",
   },
   {
     q: "What exactly does the winner get?",
@@ -424,11 +407,11 @@ const FAQ = [
   },
   {
     q: "Can I buy votes?",
-    a: "No. Think of it like priority boarding: you get on faster, but everyone flies on the same plane. Paying $29 or adding our badge only skips qualifying and gets you into the bracket. It never adds votes to a matchup. Every visitor gets one vote per matchup, no sign-up needed, and you can't vote in a matchup you're part of.",
+    a: "No. Think of it like priority boarding: you get on faster, but everyone flies on the same plane. Paying $29 only skips qualifying and gets you into the bracket. It never adds votes to a matchup. Every visitor gets one vote per matchup, no sign-up needed, and you can't vote in a matchup you're part of.",
   },
   {
     q: "How do I get a seat?",
-    a: "Two ways: add our badge and share 2 posts (free), or pay $29. Both take a seat as soon as they're done. Not ready for either? Join free and collect votes on the qualifying list. The most-voted brands fill any seats that are left.",
+    a: "Pay $29 for a guaranteed spot: your seat is secured right away. Or join free and collect votes on the qualifying list. The most-voted brands fill the seats that are left.",
   },
   {
     q: "Why would I get exposure if I lose?",

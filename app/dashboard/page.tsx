@@ -61,8 +61,9 @@ function statusFor(t: Tournament | null, entry: Entry | undefined, productId: st
 }
 
 /**
- * The one decision a site without a seat has to make: pay, or add our badge.
- * `plan` (picked on the pricing card) opens the badge steps or highlights the payment.
+ * The one decision a site without a seat has to make: pay $29 for a guaranteed spot.
+ * The free badge seat is no longer offered; only a site whose badge check was already
+ * submitted still sees its badge steps. `plan=pass` (from the pricing card) highlights the payment.
  */
 function GetSeat({
   product: p,
@@ -71,7 +72,7 @@ function GetSeat({
   note,
 }: {
   product: Product;
-  plan: "badge" | "pass" | null;
+  plan: "pass" | null;
   when: string;
   note: string | null;
 }) {
@@ -79,13 +80,14 @@ function GetSeat({
     <section className="border-gradient mt-4 rounded-[0.875rem] p-5">
       <h2 className="font-display text-2xl font-extrabold">Get your seat in {when}</h2>
       <p className="mt-1 text-sm text-muted">
-        {note ? `${note} ` : ""}Two ways in: add our badge and share (free), or pay $29. Both go straight to the bracket. Neither adds votes inside a match.
+        {note ? `${note} ` : ""}A guaranteed spot takes you straight to the bracket. It never adds votes inside a match.
       </p>
 
       <div className="mt-4 flex flex-col gap-3">
+        {p.badge_status === "pending" && (
         <details
           id={`badge-${p.id}`}
-          open={plan === "badge" || p.badge_status === "pending"}
+          open
           className="group scroll-mt-6 rounded-xl border border-line bg-white p-4"
         >
           <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 [&::-webkit-details-marker]:hidden">
@@ -115,6 +117,7 @@ function GetSeat({
             compact
           />
         </details>
+        )}
 
         <div
           className={`flex flex-wrap items-center gap-3 rounded-xl border bg-white p-4 ${
@@ -290,8 +293,8 @@ async function Dashboard({
   const passParam = typeof params.pass === "string" ? params.pass : undefined;
   const pass =
     passParam === "success" && typeof params.status === "string" && params.status !== "succeeded" ? "failed" : passParam;
-  // Path picked on the pricing card: "badge" or "pass" (anything else = no guided step).
-  const plan = params.plan === "badge" || params.plan === "pass" ? params.plan : null;
+  // Path picked on the pricing card: "pass" (anything else, incl. old "badge" links = no guided step).
+  const plan = params.plan === "pass" ? params.plan : null;
   const user = await requireUser(plan ? `/dashboard?plan=${plan}` : "/dashboard");
   const supabase = await createSupabaseServer();
   const [{ data: productRows }, tournament] = await Promise.all([
@@ -491,8 +494,7 @@ async function Dashboard({
           <p className="text-lg font-bold">No website entered yet.</p>
           {plan && (
             <p className="mt-1 text-sm text-muted">
-              First add your website, then we&apos;ll get your guaranteed spot
-              {plan === "pass" ? " ($29)" : " (with our badge)"}.
+              First add your website, then we&apos;ll get your guaranteed spot ($29).
             </p>
           )}
           <Link href={plan ? `/join?plan=${plan}` : "/join"} className="btn mt-4 bg-red text-white">
@@ -583,7 +585,7 @@ async function Dashboard({
                   );
                 })()}
 
-                {/* Seated brands just confirm their entry; everyone else picks Badge or $29 first. */}
+                {/* Seated brands just confirm their entry; everyone else sees the $29 option first. */}
                 {step === "enter" && !needsSeat && (
                   <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-paper p-4">
                     <p className="min-w-0 flex-1 text-sm">
@@ -599,18 +601,18 @@ async function Dashboard({
                 {step === "enter" && needsSeat && (
                   <div className="mt-3 flex flex-wrap items-center gap-3 px-1">
                     <p className="min-w-0 flex-1 text-sm text-muted">
-                      Not ready for either? Enter free and try to get voted in.
+                      Not ready to pay? Enter free and try to get voted in.
                     </p>
                     <EnterButton productId={p.id} quiet />
                   </div>
                 )}
 
-                {/* Free-voting fallback: below Badge / $29, never above it. */}
+                {/* Free-voting fallback: below $29, never above it. */}
                 {qualifyingAsk && (
                   <div className="mt-4 rounded-xl border border-line bg-paper p-4">
                     <p className="font-bold">Or get voted in</p>
                     <p className="mb-3 text-sm text-muted">
-                      You&apos;re on the qualifying list. Seats left after badge and paid brands go to the most-voted brands.
+                      You&apos;re on the qualifying list. Seats left after guaranteed spots go to the most-voted brands.
                       Share your page: it has a one-click vote button, no sign-up needed.
                     </p>
                     <ShareButtons link={shareLink} title="Share your vote page" text={qualifyingPostText(p.name, shareLink)} />

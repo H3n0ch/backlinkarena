@@ -48,9 +48,9 @@ export function JoinFlow() {
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const autoRan = useRef(false);
-  // Path picked on the pricing card (badge / pass), carried through login to the dashboard.
+  // Path picked on the pricing card (pass), carried through login to the dashboard.
   const planParam = params.get("plan");
-  const plan = planParam === "badge" || planParam === "pass" ? planParam : null;
+  const plan = planParam === "pass" ? planParam : null;
   const planQuery = plan ? `&plan=${plan}` : "";
 
   function preview(target: string) {

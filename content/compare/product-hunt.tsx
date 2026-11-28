@@ -105,7 +105,7 @@ export const comparison: Comparison = {
     },
     {
       q: "Is Backlink Arena free like Product Hunt?",
-      a: "Yes. Entering and voting are free. You can skip qualifying for free by adding our badge and sharing two posts, or pay $29 for a guaranteed spot in one tournament. Paying never adds votes.",
+      a: "Yes. Entering and voting are free. Want to skip qualifying? Pay $29 for a guaranteed spot in one tournament. Paying never adds votes.",
     },
     {
       q: "Do I need a big audience to do well?",

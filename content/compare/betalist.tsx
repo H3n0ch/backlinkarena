@@ -88,7 +88,7 @@ export const comparison: Comparison = {
   faq: [
     {
       q: "Is Backlink Arena free?",
-      a: "Yes. Entering and voting are free. You can skip qualifying for free by adding our badge and sharing two posts, or pay $29 for a guaranteed spot in one tournament.",
+      a: "Yes. Entering and voting are free. Want to skip qualifying? Pay $29 for a guaranteed spot in one tournament.",
     },
     {
       q: "Is BetaList free?",

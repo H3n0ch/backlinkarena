@@ -59,7 +59,7 @@ export function welcomeEmail(o: { name: string; slug: string; entered: boolean; 
   const page = `${o.siteUrl}/p/${o.slug}`;
   const pageLabel = page.replace(/^https?:\/\//, "");
   const seat =
-    "One step left: get your seat. Add our badge and share two posts (free), or pay $29. Both take you straight into the bracket.";
+    "Want to skip qualifying? A guaranteed spot for $29 takes you straight into the bracket.";
   const status = o.entered
     ? "You're on the qualifying list of the current tournament."
     : "We'll email you when the next tournament opens. Your page is already live.";
@@ -474,7 +474,7 @@ export function qualifyingEndingEmail(o: {
       button(o.pageUrl, "Share your page") +
       panel(
         RALLY_TIPS +
-          `<br><br><strong style="color:#fbbf24">Skip qualifying next time</strong><br>Add our badge to your site, or take a guaranteed spot, from your <a href="${esc(`${o.siteUrl}/dashboard`)}" style="color:#fbbf24">dashboard</a>.`,
+          `<br><br><strong style="color:#fbbf24">Skip qualifying next time</strong><br>Take a guaranteed spot ($29) from your <a href="${esc(`${o.siteUrl}/dashboard`)}" style="color:#fbbf24">dashboard</a>.`,
       ) +
       linkFallback(o.pageUrl),
     footer: "You're getting this because your website is entered in a Backlink Arena tournament.",

@@ -13,11 +13,7 @@ export const metadata: Metadata = {
 const INTRO = {
   free: {
     title: "Enter the arena",
-    text: "Add your website, then pick how you get your seat: our badge and two posts (free), or $29.",
-  },
-  badge: {
-    title: "Get your free seat",
-    text: "Add your website first. Then put our badge on your site, share two posts, and your seat is secured.",
+    text: "Add your website for free and collect votes in qualifying, or skip it with a guaranteed spot for $29.",
   },
   pass: {
     title: "Get your guaranteed spot",
@@ -37,7 +33,8 @@ export default function JoinPage({ searchParams }: PageProps<"/join">) {
 
 async function Join({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
-  const plan = params.plan === "badge" || params.plan === "pass" ? params.plan : null;
+  // Only the paid plan is offered now; old ?plan=badge links fall back to the plain join.
+  const plan = params.plan === "pass" ? params.plan : null;
 
   // Logged-in owners who already have a site skip the form and go to their next step.
   if (plan && !params.resume) {

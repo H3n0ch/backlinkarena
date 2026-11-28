@@ -36,7 +36,7 @@ const STEPS = [
   { t: "Enter your site", d: "Paste your URL. We pull your name, description and logo." },
   {
     t: "Get a seat",
-    d: "Add our badge and share two posts (free), pay $29, or collect votes in qualifying.",
+    d: "Collect votes in qualifying for free, or skip it with a guaranteed spot for $29.",
   },
   { t: "Play 1v1", d: "Rally your audience. More votes than your opponent and you move on." },
   { t: "Win the link", d: "The champion gets a backlink on a DA 50+ site in their niche." },
@@ -45,7 +45,7 @@ const STEPS = [
 const FAQ = [
   {
     q: "Are these backlinks really free?",
-    a: "Yes. Entering is free and your brand page with a link to your site goes live right away. You can get a guaranteed seat in the bracket for free by adding our badge and sharing two posts. The $29 guaranteed spot is optional.",
+    a: "Yes. Entering is free and your brand page with a link to your site goes live right away. The most-voted free entries win seats in the bracket. The $29 guaranteed spot, which skips qualifying, is optional.",
   },
   {
     q: "Is the link on my brand page do-follow?",

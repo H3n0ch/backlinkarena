@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "How Backlink Arena works: entering, qualifying, the bracket, voting, ties, fair play and prizes.",
 };
 
-const UPDATED = "November 24, 2026";
+const UPDATED = "November 28, 2026";
 
 type Section = { id: string; title: string; rules: ReactNode[] };
 
@@ -22,8 +22,8 @@ const SECTIONS: Section[] = [
     title: "Entering",
     rules: [
       "Anyone can enter a website for free. It gets its own brand page in the arena right away, with a link to your site.",
-      "There are two ways to a guaranteed seat: add our badge and share two posts (free), or pay $29. Both skip qualifying. You can also enter free and try to qualify with votes.",
-      "Badge and paid entries never add votes to a matchup. They only decide who gets into the bracket.",
+      "A guaranteed seat costs $29 and skips qualifying. You can also enter free and try to qualify with votes.",
+      "Guaranteed seats never add votes to a matchup. They only decide who gets into the bracket.",
       "You can only enter websites you own or run.",
     ],
   },
@@ -32,7 +32,7 @@ const SECTIONS: Section[] = [
     title: "Qualifying",
     rules: [
       "Free entries appear on a public leaderboard. Anyone can vote for them, once per brand.",
-      "When qualifying ends, brands with a verified badge or a paid spot take their seats first. The most-voted free entries fill the rest.",
+      "When qualifying ends, brands with a guaranteed seat (paid, or a badge verified before November 28, 2026) take their seats first. The most-voted free entries fill the rest.",
       "If two free entries have the same number of votes, the one that signed up first ranks higher.",
       "If not enough brands have entered when qualifying ends, qualifying runs 24 more hours. The bracket starts as soon as it's full.",
     ],

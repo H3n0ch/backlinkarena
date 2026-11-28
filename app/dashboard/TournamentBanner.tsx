@@ -138,7 +138,7 @@ export function TournamentBanner({
 }
 
 const STEPS = [
-  { title: "Get a seat", text: "Pay $29 or add our badge to skip qualifying. Or enter free and collect votes." },
+  { title: "Get a seat", text: "Pay $29 to skip qualifying. Or enter free and collect votes." },
   { title: "Rally votes", text: "Share your matchup. Each round lasts a set time, most votes moves on." },
   { title: "Win the backlink", text: "The champion gets a DA 50+ backlink. Everyone keeps the traffic." },
 ];

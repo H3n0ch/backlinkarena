@@ -302,7 +302,7 @@ async function Stadium({ tournament }: { tournament: Tournament }) {
             />
             <p className="mt-3 text-center text-xs text-muted">
               <span className="font-semibold text-ink">Projected bracket of {size}, not final until it locks.</span>{" "}
-              Badge and paid brands are guaranteed a spot. Free entries fill any seats left by votes and can still move
+              Brands with a guaranteed spot are in for sure. Free entries fill any seats left by votes and can still move
               in or out.
             </p>
           </div>
@@ -346,7 +346,7 @@ async function Qualifying({ tournament }: { tournament: Tournament }) {
         header={qualifyingHeader(tournament, qualifying)}
       />
       <p className="mt-3 text-center text-xs text-muted">
-        Projected bracket of {tournament.bracket_size}. Paid and badge brands get in first, then the most votes.
+        Projected bracket of {tournament.bracket_size}. Guaranteed spots get in first, then the most votes.
       </p>
 
       <div style={PREMIUM_FRAME} className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-[1.25rem]">
