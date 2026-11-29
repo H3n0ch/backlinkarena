@@ -121,13 +121,13 @@ const FAQ: { q: string; a: React.ReactNode; plain?: string }[] = [
     q: "Can I get backlinks for free?",
     a: (
       <>
-        Yes, by winning one. Enter your website in the <Link href="/" className="font-semibold underline">Backlink Arena</Link>:
+        Yes, by winning one. Take a $29 seat in the <Link href="/" className="font-semibold underline">Backlink Arena</Link>:
         the champion of each tournament gets a backlink on a real DA 50+ site in their niche. Everyone who plays gets 30% off
         our placements for 7 days.
       </>
     ),
     plain:
-      "Yes, by winning one. Enter your website in the Backlink Arena: the champion of each tournament gets a backlink on a real DA 50+ site in their niche. Everyone who plays gets 30% off our placements for 7 days.",
+      "Yes, by winning one. Take a $29 seat in the Backlink Arena: the champion of each tournament gets a backlink on a real DA 50+ site in their niche. Everyone who plays gets 30% off our placements for 7 days.",
   },
 ];
 

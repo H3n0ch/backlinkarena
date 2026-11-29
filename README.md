@@ -13,15 +13,14 @@ The business side: losing brands get a time-limited discount on our paid backlin
 | Phase | What happens |
 |---|---|
 | **Draft** | The admin creates the tournament (name, bracket of 8 or 16, match length, qualifying end). |
-| **Qualifying** | Brands enter. **Free** entries collect votes on a public leaderboard. **Badge** entries (our badge verified on their site) and **Pass** entries ($29 guaranteed spot via Dodo Payments) skip qualifying. |
-| **Bracket** | When qualifying ends with a full field, the bracket locks: seats placed by the admin stay, empty seats fill with pass/badge first, then the most-voted free entries. Round 1 pairs seat 1 v 2, 3 v 4… If the field isn't full, qualifying extends 24h at a time. |
+| **Qualifying** (seats open) | Pay to play (migration 0021). **Pass** entries ($29 guaranteed spot via Dodo Payments) and **Badge** entries (badge verified before 2026-11-28) take seats. Unpaid sign-ups are not entered: they wait on the waitlist and their brand page is private (`products.is_public`). There are no qualifying votes. |
+| **Bracket** | When qualifying ends, the bracket locks: seats placed by the admin stay, empty seats fill with pass (who paid first), then badge, then the waitlist (oldest sign-up first, entered as `free` and made public). Round 1 pairs seat 1 v 2, 3 v 4… If even the waitlist can't fill it, qualifying extends 24h at a time. |
 | **Matches** | Each match runs for a set time (default 24h). Visitors vote once per matchup; the brand with more votes advances. Winners meet winners. |
 | **Finished** | The champion's backlink is placed by hand and listed on `/winners`. Everyone else gets 30% off our services for 7 days, plus their exposure stats. |
 
 **Emails are automatic** ([`lib/tournament-emails.ts`](lib/tournament-emails.ts)): when a brand's run ends (it loses a match or misses the bracket), its owner gets their stats and the 30% offer with its expiry date. When the final closes, the champion gets a "you won" email and everyone else gets the result. Each email is sent once (`entries.knockout_emailed_at`, `tournaments.results_emailed_at`, migration 0013).
 
 While a tournament runs, brands are nudged to rally (rules in [`lib/nudges.ts`](lib/nudges.ts), sent once each via the `email_log` table, migration 0014):
-- **Qualifying ends soon**: about 24h before the bracket locks, every free entry gets its rank, votes and how many votes it needs (or leads by).
 - **Your match is live**: when a match opens. Round 1 means "you made the bracket", later rounds mean "you won, next match is live". Includes the share link with the brand's `?ref=`.
 - **You're behind**: once per match, in the last 6 hours (or last half of short matches) if the brand is trailing.
 

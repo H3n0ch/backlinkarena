@@ -237,7 +237,7 @@ async function qualifyingData(tournament: Tournament) {
 function qualifyingHeader(tournament: Tournament, qualifying: boolean) {
   return (
     <BoardHeader
-      eyebrow={tournament.paused_at ? "Paused" : qualifying ? "Qualifying" : "Entries open"}
+      eyebrow={tournament.paused_at ? "Paused" : "Seats open"}
       title="Projected bracket"
       live={qualifying && !tournament.paused_at}
       countdown={
@@ -302,14 +302,13 @@ async function Stadium({ tournament }: { tournament: Tournament }) {
             />
             <p className="mt-3 text-center text-xs text-muted">
               <span className="font-semibold text-ink">Projected bracket of {size}, not final until it locks.</span>{" "}
-              Brands with a guaranteed spot are in for sure. Free entries fill any seats left by votes and can still move
-              in or out.
+              Paid brands are in for sure. Any seats left go to the waitlist in signup order.
             </p>
           </div>
           <StadiumStand
             side="R"
             eyebrow="East stand"
-            title="Chasing a spot"
+            title="Waiting for a spot"
             rows={chasing}
             startRank={size + 1}
             empty={
@@ -321,7 +320,7 @@ async function Stadium({ tournament }: { tournament: Tournament }) {
                   </Link>
                 </span>
               ) : (
-                "Nobody on the bubble yet. Out-vote a brand in the bracket to take its spot."
+                "Every seat is taken."
               )
             }
             {...shared}
@@ -346,15 +345,15 @@ async function Qualifying({ tournament }: { tournament: Tournament }) {
         header={qualifyingHeader(tournament, qualifying)}
       />
       <p className="mt-3 text-center text-xs text-muted">
-        Projected bracket of {tournament.bracket_size}. Guaranteed spots get in first, then the most votes.
+        Projected bracket of {tournament.bracket_size}. Paid seats first, then the waitlist in signup order.
       </p>
 
       <div style={PREMIUM_FRAME} className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-[1.25rem]">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-white/10 px-4 py-4 sm:px-6">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-amber-200/80">Qualifying</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-amber-200/80">Seats</p>
             <h3 className="mt-1 font-display text-lg font-extrabold uppercase tracking-tight text-white sm:text-xl">
-              Leaderboard
+              Entered brands
             </h3>
           </div>
           <p className="text-[11px] text-white/45">

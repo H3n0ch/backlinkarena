@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "Official rules",
-  description: "How Backlink Arena works: entering, qualifying, the bracket, voting, ties, fair play and prizes.",
+  description: "How Backlink Arena works: seats, the waitlist, the bracket, voting, ties, fair play and prizes.",
 };
 
 const UPDATED = "November 28, 2026";
@@ -19,22 +19,14 @@ type Section = { id: string; title: string; rules: ReactNode[] };
 const SECTIONS: Section[] = [
   {
     id: "entering",
-    title: "Entering",
+    title: "Seats and waitlist",
     rules: [
-      "Anyone can enter a website for free. It gets its own brand page in the arena right away, with a link to your site.",
-      "A guaranteed seat costs $29 and skips qualifying. You can also enter free and try to qualify with votes.",
-      "Guaranteed seats never add votes to a matchup. They only decide who gets into the bracket.",
+      "A seat in a tournament costs $29, one-time. Your seat is secured right away and your brand page goes live with a link to your site.",
+      "You can also sign up without paying. Your website then waits on the waitlist and its brand page stays private.",
+      "When the bracket is set, paid brands take their seats first (whoever paid first), then brands with a badge verified before November 28, 2026. Any seats left go to the waitlist in signup order.",
+      "If the bracket still isn't full, entries stay open 24 more hours at a time. The bracket starts as soon as it's full.",
+      "Paying never adds votes to a matchup. It only decides who gets into the bracket.",
       "You can only enter websites you own or run.",
-    ],
-  },
-  {
-    id: "qualifying",
-    title: "Qualifying",
-    rules: [
-      "Free entries appear on a public leaderboard. Anyone can vote for them, once per brand.",
-      "When qualifying ends, brands with a guaranteed seat (paid, or a badge verified before November 28, 2026) take their seats first. The most-voted free entries fill the rest.",
-      "If two free entries have the same number of votes, the one that signed up first ranks higher.",
-      "If not enough brands have entered when qualifying ends, qualifying runs 24 more hours. The bracket starts as soon as it's full.",
     ],
   },
   {
@@ -62,7 +54,7 @@ const SECTIONS: Section[] = [
     title: "Voting",
     rules: [
       "Every visitor gets one vote per matchup. No sign-up needed. Votes can't be changed once cast.",
-      "With an account, you can't vote in a matchup you're part of, and you can't vote for your own brand in qualifying.",
+      "With an account, you can't vote in a matchup you're part of.",
       "Without an account, you vote as a guest: one vote per browser. A single network (for example one office or home Wi-Fi) can cast at most 3 votes per matchup.",
       "Each account and each network can cast up to 30 votes per hour.",
       "Votes only count while a matchup is open. If a tournament is paused, voting stops until it continues.",
@@ -86,15 +78,15 @@ const SECTIONS: Section[] = [
       "Use a normal link: no nofollow, sponsored or ugc.",
       "Also share two public posts about Backlink Arena on social accounts of your choice, and add their links in your dashboard.",
       "Keep the badge and the posts live. We may check them again at any time.",
-      "If it's removed, you can lose your guaranteed spot and go back to free qualifying.",
-      "A verified badge carries over: it skips qualifying in every tournament you enter while the badge is live.",
+      "If it's removed, you can lose your guaranteed spot and go back to the waitlist.",
+      "A verified badge carries over: it secures your seat in every tournament you enter while the badge is live.",
     ],
   },
   {
     id: "pass",
     title: "Guaranteed spot ($29)",
     rules: [
-      "The $29 guaranteed spot skips qualifying for one tournament.",
+      "The $29 guaranteed spot secures your seat in one tournament.",
       "It's used up once your brand gets a seat in a bracket. If you pay while no tournament is open, it applies to the next one.",
     ],
   },

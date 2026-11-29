@@ -21,7 +21,6 @@ import {
 } from "@/lib/services";
 import { PAYMENTS_CONFIGURED } from "@/lib/payments";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
-import { qualifyingPostText } from "@/lib/qualifying";
 import { matchPath, matchShareUrl } from "@/lib/share";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { roundName } from "@/lib/time";
@@ -45,15 +44,15 @@ export default function DashboardPage({ searchParams }: PageProps<"/dashboard">)
 type Status = { label: string; tone: "sun" | "mint" | "red" | "blue" | "muted" };
 
 function statusFor(t: Tournament | null, entry: Entry | undefined, productId: string): Status {
-  if (!t || !entry) return { label: "Not entered", tone: "muted" };
+  if (!t || !entry) return { label: "Waitlist", tone: "muted" };
   if (entry.disqualified_at) return { label: "Disqualified", tone: "red" };
   if (t.status === "draft" || t.status === "qualifying") {
     return entry.entry_path === "free"
-      ? { label: "Qualifying", tone: "sun" }
-      : { label: "Seeded: skips qualifying", tone: "blue" };
+      ? { label: "Waitlist", tone: "sun" }
+      : { label: "Seat secured", tone: "blue" };
   }
   if (t.winner_product_id === productId) return { label: "🏆 Winner", tone: "mint" };
-  if (entry.eliminated_round === 0) return { label: "Didn't qualify", tone: "red" };
+  if (entry.eliminated_round === 0) return { label: "No seat this time", tone: "red" };
   if (entry.eliminated_round) {
     return { label: `Out (${roundName(entry.eliminated_round, t.bracket_size)})`, tone: "red" };
   }
@@ -278,7 +277,7 @@ function idleText(t: Tournament | null, entry: Entry | undefined, autoEntered: b
       : "Nothing to do right now. We'll email you when the next tournament opens.";
   }
   if (t.status === "bracket") return "You're through. We'll email you when your next matchup opens.";
-  return "You're seeded and skip qualifying. We'll email you when the bracket starts.";
+  return "Your seat is secured. We'll email you when the bracket starts.";
 }
 
 async function Dashboard({
@@ -383,13 +382,7 @@ async function Dashboard({
         offerExpires,
         stats: exposure.get(p.id),
         status: statusFor(tournament, entry, p.id),
-        // Free entries in qualifying share their own page: it has the vote button, so voters don't hunt the list.
-        qualifyingAsk: !current && canEnter && entry?.entry_path === "free" && !entry.disqualified_at,
-        shareLink: current
-          ? matchShareUrl(pathOf(current), p.slug)
-          : canEnter && entry?.entry_path === "free"
-            ? `${SITE_URL}/p/${p.slug}`
-            : `${SITE_URL}/arena?ref=${p.slug}`,
+        shareLink: current ? matchShareUrl(pathOf(current), p.slug) : `${SITE_URL}/arena?ref=${p.slug}`,
         step: nextStep({ live, canEnter, entered: Boolean(entry), needsSeat, hasOffer: Boolean(offerExpires) }),
       };
     })
@@ -437,7 +430,7 @@ async function Dashboard({
   );
   const guideStep: number | null = sites.some((s) => s.status.tone === "mint" && s.status.label.includes("Winner"))
     ? 2
-    : sites.some((s) => s.live || s.qualifyingAsk) || (stillIn && sites.some((s) => s.seated || s.live))
+    : sites.some((s) => s.live) || (stillIn && sites.some((s) => s.seated || s.live))
       ? 1
       : products.length === 0 || canEnter || !tournament || tournament.status === "finished"
         ? 0
@@ -485,7 +478,7 @@ async function Dashboard({
 
       {joined && (
         <p className="mt-4 rounded-2xl border border-line bg-mint-soft p-3 font-semibold">
-          Your website is in! One step left: pick how to get your seat below.
+          Your website is saved and on the waitlist. One step left: pay $29 to secure your seat and put your brand page live.
         </p>
       )}
 
@@ -506,7 +499,7 @@ async function Dashboard({
           <h2 className="-mb-2 font-display text-xl font-extrabold">
             Your {products.length === 1 ? "website" : "websites"}
           </h2>
-          {sites.map(({ p, entry, current, live, seated, needsSeat, offerExpires, stats, status, shareLink, qualifyingAsk, step }) => {
+          {sites.map(({ p, entry, current, live, seated, needsSeat, offerExpires, stats, status, shareLink, step }) => {
             const offer = offerExpires && (
               <ParticipantOffer
                 product={p}
@@ -547,8 +540,8 @@ async function Dashboard({
                         className="rounded-full bg-mint-soft px-2.5 py-0.5 text-xs font-bold"
                         title={
                           p.pass_paid
-                            ? "Paid: you skip qualifying."
-                            : "Badge verified: you skip qualifying. Keep the badge on your site."
+                            ? "Paid: your seat is secured."
+                            : "Badge verified: your seat is secured. Keep the badge on your site."
                         }
                       >
                         ✓ Seat secured · {p.pass_paid ? "paid" : "badge"}
@@ -598,25 +591,11 @@ async function Dashboard({
 
                 {(step === "seat" || (step === "enter" && needsSeat)) && getSeat}
 
-                {step === "enter" && needsSeat && (
-                  <div className="mt-3 flex flex-wrap items-center gap-3 px-1">
-                    <p className="min-w-0 flex-1 text-sm text-muted">
-                      Not ready to pay? Enter free and try to get voted in.
-                    </p>
-                    <EnterButton productId={p.id} quiet />
-                  </div>
-                )}
-
-                {/* Free-voting fallback: below $29, never above it. */}
-                {qualifyingAsk && (
-                  <div className="mt-4 rounded-xl border border-line bg-paper p-4">
-                    <p className="font-bold">Or get voted in</p>
-                    <p className="mb-3 text-sm text-muted">
-                      You&apos;re on the qualifying list. Seats left after guaranteed spots go to the most-voted brands.
-                      Share your page: it has a one-click vote button, no sign-up needed.
-                    </p>
-                    <ShareButtons link={shareLink} title="Share your vote page" text={qualifyingPostText(p.name, shareLink)} />
-                  </div>
+                {needsSeat && (
+                  <p className="mt-3 px-1 text-sm text-muted">
+                    Not paying yet? You&apos;re on the waitlist. Paid brands are seated first; if seats are left, they go to
+                    the waitlist in signup order. Your brand page goes live once you have a seat.
+                  </p>
                 )}
 
                 {step === "offer" && offer}
@@ -627,7 +606,7 @@ async function Dashboard({
                 {((entry && stats) || (entry && !live) || (current && !live) || (offerExpires && step !== "offer")) && (
                   <div className="mt-5 flex flex-col gap-3 border-t border-line pt-4">
                     {entry && stats && <ExposureLine stats={stats} />}
-                    {entry && !live && !qualifyingAsk && (
+                    {entry && !live && (
                       <ShareButtons link={shareLink} title={current ? "Share your last matchup" : "Share your entry"} />
                     )}
                     {current && !live && (

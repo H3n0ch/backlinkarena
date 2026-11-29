@@ -41,14 +41,14 @@ export function TournamentBanner({
           headline: `${size} spots. One backlink. Who takes it?`,
           sub:
             left > 0
-              ? `Entries are open before qualifying starts. ${left} of ${size} spots still free.`
-              : "The bracket is already full of entries. Qualifying decides who stays in.",
+              ? `Seats are open. ${left} of ${size} spots still available.`
+              : "Every seat is taken. Paid brands are seated first.",
         }
       : t.status === "qualifying"
         ? {
-            eyebrow: "Qualifying · Live",
-            headline: "Voting is on. Get your brand into the bracket.",
-            sub: `The ${size} brands with seats or the most votes make the bracket.`,
+            eyebrow: "Seats · Open",
+            headline: "Seats are filling. Get your brand into the bracket.",
+            sub: `${size} seats: paid brands first, then the waitlist in signup order.`,
           }
         : t.status === "bracket"
           ? {
@@ -138,7 +138,7 @@ export function TournamentBanner({
 }
 
 const STEPS = [
-  { title: "Get a seat", text: "Pay $29 to skip qualifying. Or enter free and collect votes." },
+  { title: "Get a seat", text: "Pay $29 for a guaranteed seat. Open seats go to the waitlist." },
   { title: "Rally votes", text: "Share your matchup. Each round lasts a set time, most votes moves on." },
   { title: "Win the backlink", text: "The champion gets a DA 50+ backlink. Everyone keeps the traffic." },
 ];

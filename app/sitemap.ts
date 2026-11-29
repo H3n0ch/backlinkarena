@@ -19,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/sponsor`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/winners`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE_URL}/founders`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${SITE_URL}/free-backlinks`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE_URL}/compare`, changeFrequency: "monthly", priority: 0.5 },
     ...POSTS.map((p) => ({

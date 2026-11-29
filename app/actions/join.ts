@@ -10,7 +10,7 @@ import { getActiveTournament } from "@/lib/data";
 import { skipQualifying } from "@/lib/entries";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { fetchSiteMetadata } from "@/lib/metadata";
-import { createSupabasePublic, createSupabaseServer } from "@/lib/supabase/server";
+import { createSupabaseServer } from "@/lib/supabase/server";
 import type { ActionResult } from "@/lib/types";
 import { normalizeUrl, safeHttpUrl, slugify } from "@/lib/url";
 import { friendlyDbError } from "./errors";
@@ -24,7 +24,8 @@ export type SitePreview = {
 };
 
 async function domainTaken(domain: string) {
-  const db = createSupabasePublic();
+  // Admin client: unpaid (waitlisted) brands are private but still own their domain.
+  const db = createSupabaseAdmin();
   const { data } = await db.from("products").select("slug").eq("domain", domain).maybeSingle();
   return data?.slug as string | undefined;
 }
@@ -117,27 +118,39 @@ async function sendWelcome(to: string, name: string, slug: string, entered: bool
   await sendEmail(to, welcomeEmail({ name, slug, entered, siteUrl: PUBLIC_SITE_URL }));
 }
 
-/** Free entry into the open (draft or qualifying) tournament, if there is one. */
+/**
+ * Enters a paid (pass) or verified-badge brand into the open (draft or qualifying) tournament.
+ * Unpaid brands are never entered here: they wait on the waitlist, which fills seats paid
+ * brands leave open when the bracket is seeded.
+ */
 async function enterActiveTournament(productId: string): Promise<boolean> {
   const t = await getActiveTournament();
   if (!t || (t.status !== "draft" && t.status !== "qualifying")) return false;
   const supabase = await createSupabaseServer();
-  const { error } = await supabase
-    .from("entries")
-    .insert({ tournament_id: t.id, product_id: productId, entry_path: "free" });
-  if (error && error.code !== "23505") return false;
-
-  // A verified badge carries over: skip qualifying in this tournament too.
-  const { data: product } = await supabase.from("products").select("badge_status").eq("id", productId).maybeSingle();
-  if (product?.badge_status === "verified") {
-    await skipQualifying(createSupabaseAdmin(), productId, "badge");
-  }
-  return true;
+  const { data: product } = await supabase
+    .from("products")
+    .select("pass_paid, badge_status")
+    .eq("id", productId)
+    .maybeSingle();
+  const path = product?.pass_paid ? "pass" : product?.badge_status === "verified" ? "badge" : null;
+  if (!path) return false;
+  return Boolean(await skipQualifying(createSupabaseAdmin(), productId, path));
 }
 
 export async function enterTournament(productId: string): Promise<ActionResult> {
   const user = await getUser();
   if (!user) return { ok: false, error: "Please log in first." };
-  const ok = await enterActiveTournament(String(productId));
+  const supabase = await createSupabaseServer();
+  const { data: mine } = await supabase
+    .from("products")
+    .select("id, pass_paid, badge_status")
+    .eq("id", String(productId))
+    .eq("owner_id", user.id)
+    .maybeSingle();
+  if (!mine) return { ok: false, error: "That isn't your website." };
+  if (!mine.pass_paid && mine.badge_status !== "verified") {
+    return { ok: false, error: "Pay $29 to take a seat, or wait on the waitlist for an open one." };
+  }
+  const ok = await enterActiveTournament(mine.id as string);
   return ok ? { ok: true } : { ok: false, error: "No tournament is open for entries right now." };
 }

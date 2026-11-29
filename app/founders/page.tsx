@@ -15,12 +15,12 @@ const LOOP = [
 
 const BUILT = [
   {
-    t: "Free to enter",
-    d: "Every brand gets its own page in the arena with a link to its site, the moment it enters. No card needed.",
+    t: "One flat price",
+    d: "$29 secures a seat. Every brand gets its own page in the arena with a link to its site, the moment it takes a seat.",
   },
   {
     t: "Votes instead of money",
-    d: "Free brands qualify by getting votes. Sharing your matchup brings people to your site while you play.",
+    d: "Paying gets you a seat, never votes. Sharing your matchup brings people to your site while you play.",
   },
   {
     t: "A real prize",
@@ -124,7 +124,7 @@ export default function FoundersPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/join" className="btn border-red bg-red text-white">
-              Enter the arena, free →
+              Enter the arena →
             </Link>
             <Link href="/rules" className="btn bg-card">
               How it works

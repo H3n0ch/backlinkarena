@@ -58,32 +58,29 @@ export function magicLinkEmail(): Rendered {
 export function welcomeEmail(o: { name: string; slug: string; entered: boolean; siteUrl: string }): Rendered {
   const page = `${o.siteUrl}/p/${o.slug}`;
   const pageLabel = page.replace(/^https?:\/\//, "");
-  const seat =
-    "Want to skip qualifying? A guaranteed spot for $29 takes you straight into the bracket.";
+  const seat = o.entered
+    ? "Your seat in the current tournament is secured."
+    : "Pay $29 for a guaranteed seat: you go straight into the bracket and your brand page goes live right away.";
   const status = o.entered
-    ? "You're on the qualifying list of the current tournament."
-    : "We'll email you when the next tournament opens. Your page is already live.";
-  const fallback = o.entered
-    ? "Not ready for either? Share your page: the most-voted brands fill any seats that are left."
-    : "";
+    ? "You're in the current tournament."
+    : "You're on the waitlist. Paid brands are seated first; any seats left go to the waitlist in signup order.";
   const subject = `${o.name} is in the arena`;
   const html = layout({
     title: subject,
-    preheader: `${o.name} is in. One step left: get your seat.`,
+    preheader: o.entered ? `${o.name} is in.` : `${o.name} is on the waitlist. One step left: get your seat.`,
     body:
       eyebrow(o.entered ? "You're in" : "Spot saved") +
       h1(o.name, "is in the arena") +
       p(esc(status)) +
       p(esc(seat)) +
-      button(`${o.siteUrl}/dashboard`, "Get your seat") +
+      button(`${o.siteUrl}/dashboard?plan=pass`, o.entered ? "Open your dashboard" : "Get your seat") +
       vs(o.name, "Your rival") +
       p("Your rival shares this matchup with their followers, and you share it with yours. Both sites are on every share, so new people find you either way.", { muted: true, small: true }) +
-      panel(
-        `<strong style="color:#fbbf24">Your page</strong><br><a href="${esc(page)}" style="color:#fafaf9">${esc(pageLabel)}</a>` +
-          (fallback ? `<br><br>${esc(fallback)}` : ""),
-      ),
+      (o.entered
+        ? panel(`<strong style="color:#fbbf24">Your page</strong><br><a href="${esc(page)}" style="color:#fafaf9">${esc(pageLabel)}</a>`)
+        : ""),
   });
-  const text = `${o.name} is in the arena\n\n${status}\n\n${seat}\n\nGet your seat: ${o.siteUrl}/dashboard\nYour page: ${page}${fallback ? `\n\n${fallback}` : ""}`;
+  const text = `${o.name} is in the arena\n\n${status}\n\n${seat}\n\nGet your seat: ${o.siteUrl}/dashboard?plan=pass${o.entered ? `\nYour page: ${page}` : ""}`;
   return { subject, html, text };
 }
 
@@ -323,7 +320,7 @@ export function knockoutEmail(o: {
     o.round === 0 ? [o.name, "didn't make the bracket"] : o.final ? [o.name, "reached the final"] : [o.name, `is out`];
   const intro =
     o.round === 0
-      ? `${o.name} didn't collect enough qualifying votes for a bracket spot in ${o.tournament} this time.`
+      ? `${o.name} didn't get a bracket spot in ${o.tournament} this time.`
       : o.final
         ? `${o.name} made it all the way to the final of ${o.tournament} and lost by a few votes. That's a serious run.`
         : `${o.name} was knocked out in the ${o.reached.toLowerCase()} of ${o.tournament}.`;
@@ -337,7 +334,7 @@ export function knockoutEmail(o: {
     title: subject,
     preheader: `${off} off our backlink services until ${until}.`,
     body:
-      eyebrow(o.round === 0 ? "Qualifying over" : o.final ? "Runner-up" : "Knocked out") +
+      eyebrow(o.round === 0 ? "No seat this time" : o.final ? "Runner-up" : "Knocked out") +
       h1(headline[0], headline[1]) +
       p(esc(intro)) +
       p("Here's what your matchups brought in:", { muted: true, small: true }) +

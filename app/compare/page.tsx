@@ -6,7 +6,7 @@ import { COMPARISONS } from "@/content/compare";
 export const metadata: Metadata = {
   title: "Backlink Arena vs Other Launch Platforms",
   description:
-    "How Backlink Arena's free 1v1 tournaments compare to Product Hunt, BetaList and other places to launch a startup, and when to use each.",
+    "How Backlink Arena's 1v1 tournaments compare to Product Hunt, BetaList and other places to launch a startup, and when to use each.",
   alternates: { canonical: "/compare" },
 };
 

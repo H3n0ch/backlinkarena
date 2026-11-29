@@ -7,13 +7,13 @@ import { JoinFlow } from "./JoinFlow";
 
 export const metadata: Metadata = {
   title: "Join with your website",
-  description: "Enter your website and play for a DA 50+ backlink in your niche.",
+  description: "Enter your website, take a $29 seat and play for a DA 50+ backlink in your niche.",
 };
 
 const INTRO = {
   free: {
     title: "Enter the arena",
-    text: "Add your website for free and collect votes in qualifying, or skip it with a guaranteed spot for $29.",
+    text: "Add your website, then pay $29 once for a guaranteed seat in one tournament. Not ready yet? You wait on the waitlist for any seats left open.",
   },
   pass: {
     title: "Get your guaranteed spot",

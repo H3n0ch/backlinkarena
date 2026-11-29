@@ -31,7 +31,7 @@ export const comparison: Comparison = {
     },
     {
       label: "Cost",
-      us: "Free (or $29 to skip qualifying)",
+      us: "$29 for a guaranteed seat in one tournament",
       them: "Free to launch",
     },
     {
@@ -105,7 +105,7 @@ export const comparison: Comparison = {
     },
     {
       q: "Is Backlink Arena free like Product Hunt?",
-      a: "Yes. Entering and voting are free. Want to skip qualifying? Pay $29 for a guaranteed spot in one tournament. Paying never adds votes.",
+      a: "No. Voting is free, but playing costs $29 for a guaranteed seat in one tournament. Seats paid brands leave open go to the waitlist in signup order. Paying never adds votes.",
     },
     {
       q: "Do I need a big audience to do well?",

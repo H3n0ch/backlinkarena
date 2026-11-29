@@ -17,12 +17,12 @@ export function GET() {
 
   const body = `# Backlink Arena
 
-> Backlink Arena is a free 1v1 voting tournament for founders' websites. Brands enter their site, get paired in 1v1 matchups and rally their audience to vote. The champion wins a backlink on a real DA 50+ site in their niche, placed by hand. Backlink Arena also sells white hat backlink placement through manual outreach (no PBNs, no link farms).
+> Backlink Arena is a 1v1 voting tournament for founders' websites. Brands enter their site, get paired in 1v1 matchups and rally their audience to vote. The champion wins a backlink on a real DA 50+ site in their niche, placed by hand. Backlink Arena also sells white hat backlink placement through manual outreach (no PBNs, no link farms).
 
 ## How the tournament works
 
-- Entering and voting are free. Voting in a matchup needs no account; each visitor gets one vote per matchup.
-- Qualifying: free entries collect votes on a public leaderboard. Brands can skip qualifying by paying $29 for a guaranteed spot in one tournament. It never adds votes inside a match.
+- A seat costs $29 (one tournament). Unpaid sign-ups wait on a waitlist and fill any seats paid brands leave open, in signup order. Paying never adds votes inside a match.
+- Voting is free and needs no account; each visitor gets one vote per matchup.
 - Bracket: 8 or 16 brands play 1v1 knockout rounds. Each matchup runs for a set time (usually 24 hours); the brand with more votes advances. Direct competitors are never paired.
 - Prize: the champion gets a backlink on a real DA 50+ site in their niche. Everyone who plays gets ${Math.round(PARTICIPANT_DISCOUNT * 100)}% off our backlink services for ${OFFER_DAYS} days.
 
@@ -38,9 +38,8 @@ All placements: hand-picked sites in the client's industry, personal outreach to
 - [Services](${SITE_URL}/services): buy high DA backlinks and press features, prices, FAQ
 - [Arena](${SITE_URL}/arena): the live bracket and matchups
 - [Winners](${SITE_URL}/winners): past champions and their placed backlinks
-- [Join](${SITE_URL}/join): enter a website for free
+- [Join](${SITE_URL}/join): enter a website ($29 seat)
 - [Rules](${SITE_URL}/rules): full tournament rules
-- [Free backlinks](${SITE_URL}/free-backlinks): what a brand gets for free by entering
 - [Blog](${SITE_URL}/blog): guides on backlinks and launching for founders
 
 ## Guides

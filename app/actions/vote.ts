@@ -72,7 +72,11 @@ export async function castVote(
   return { ok: true, data: { counts, nextMatchId: next } };
 }
 
+/** Qualifying votes are closed: seats are paid, then filled from the waitlist (0021). */
+const QUALIFYING_VOTES_OPEN = false as boolean;
+
 export async function castQualifyingVote(tournamentId: string, productId: string): Promise<ActionResult> {
+  if (!QUALIFYING_VOTES_OPEN) return { ok: false, error: "Qualifying votes are closed. Seats go to paid brands first." };
   if (!UUID.test(tournamentId) || !UUID.test(productId)) return { ok: false, error: "Invalid vote." };
   const user = await getUser();
   if (user) {

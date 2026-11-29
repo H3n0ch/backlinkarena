@@ -124,7 +124,7 @@ export default function SponsorPage({ searchParams }: PageProps<"/sponsor">) {
       </div>
 
       <p className="mt-12 text-center text-sm text-muted">
-        Want to compete instead? <Link href="/join" className="font-semibold underline">Enter your site for free</Link>.
+        Want to compete instead? <Link href="/join" className="font-semibold underline">Take a seat for $29</Link>.
       </p>
     </div>
   );

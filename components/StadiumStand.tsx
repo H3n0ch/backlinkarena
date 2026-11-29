@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { QualifyingVoteButton } from "@/app/arena/QualifyingVoteButton";
 import { PREMIUM_FRAME } from "@/components/premium";
 import { ProductLogo } from "@/components/ProductLogo";
 import type { LeaderboardRow } from "@/lib/data";
 
 /**
- * One side of the stadium around the bracket: a dark stand of qualifying brands.
+ * One side of the stadium around the bracket: a dark stand of entered brands (paid seats, then waitlist).
  * On xl screens it fills the bracket's height and scrolls; below that it stacks under the bracket.
  */
 export function StadiumStand({
@@ -81,15 +80,11 @@ export function StadiumStand({
   );
 }
 
-/** One brand in a dark stand. `wide` shows the description and the longer "voting opens" text. */
+/** One brand in a dark stand. `wide` shows the description. Seats are paid (no qualifying votes, 0021). */
 export function StandRow({
   row: r,
   rank,
   cutAt,
-  tournamentId,
-  qualifying,
-  userId,
-  voted,
   wide = false,
 }: {
   row: LeaderboardRow;
@@ -129,22 +124,12 @@ export function StandRow({
       </span>
       {seeded ? (
         <span className="shrink-0 rounded-full bg-teal-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-200">
-          Seeded
+          Seat secured
         </span>
       ) : (
-        <>
-          <span className="shrink-0 font-display text-base font-extrabold tabular-nums text-white">{r.votes}</span>
-          {qualifying ? (
-            <QualifyingVoteButton
-              tournamentId={tournamentId}
-              productId={r.product.id}
-              own={userId === r.product.owner_id}
-              voted={voted.has(r.product.id)}
-            />
-          ) : (
-            <span className="shrink-0 text-[10px] text-white/40">{wide ? "Voting opens soon" : "Soon"}</span>
-          )}
-        </>
+        <span className="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/60">
+          Waitlist
+        </span>
       )}
     </li>
   );

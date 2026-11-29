@@ -194,21 +194,21 @@ async function Admin() {
         </summary>
         <ol className="mt-3 flex list-decimal flex-col gap-1.5 pl-5 text-sm">
           <li>
-            Someone adds their website. If a tournament is open (draft or qualifying), it lands on the{" "}
-            <strong>waiting list</strong> below as <PathChip path="free" />. If none is open, it shows under{" "}
-            <strong>Signed up, not entered</strong>.
+            Someone adds their website. Unpaid, it is <strong>not entered</strong>: it waits under{" "}
+            <strong>Signed up, not entered</strong> (the waitlist) and its brand page stays private.
           </li>
           <li>
-            Paying $29 or a verified badge turns it into <PathChip path="pass" /> or <PathChip path="badge" />. Those move
-            to the top of the waiting list. With no open tournament, paid passes join the next one automatically; badge brands enter themselves and skip qualifying when they do.
+            Paying $29 enters it as <PathChip path="pass" /> and puts its brand page live. With no open tournament, paid
+            passes join the next one automatically. Verified badge brands enter themselves as <PathChip path="badge" />.
           </li>
           <li>
-            You place brands into the {size} seats one by one (or click <strong>Auto-fill</strong>: paid → badge → most
-            votes). Seat 1 plays seat 2, seat 3 plays seat 4, and so on.
+            You place brands into the {size} seats one by one (or click <strong>Auto-fill</strong>: paid → badge →
+            waitlist). Seat 1 plays seat 2, seat 3 plays seat 4, and so on.
           </li>
           <li>
-            <strong>Start bracket</strong> needs {size} brands. Seats you placed are kept; any empty seat is filled from
-            the top of the waiting list. Everyone left over is out for this tournament.
+            <strong>Start bracket</strong> needs {size} brands. If paid brands don&apos;t fill it, the engine pulls in
+            waitlisted sign-ups (<PathChip path="free" />, oldest first) and makes their pages public. Seats you placed
+            are kept; everyone left over is out for this tournament.
           </li>
           <li>
             <strong>Pause</strong> freezes voting and timers. <strong>Disqualify</strong> removes a brand (in the bracket, its
@@ -491,7 +491,7 @@ async function Admin() {
               tabs={[
                 { tag: "pass", label: "Paid" },
                 { tag: "badge", label: "Badge" },
-                { tag: "free", label: "Free" },
+                { tag: "free", label: "Waitlist" },
               ]}
               head={
                 <thead>

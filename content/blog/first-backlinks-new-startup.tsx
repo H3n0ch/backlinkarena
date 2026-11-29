@@ -87,7 +87,7 @@ export const post: Post = {
         Backlink Arena is one of these launch places, with a twist: instead of one launch day against everyone, you play
         1v1 matchups against one other brand at a time. Every brand gets its own page with a normal link to its site the
         moment it enters, and the{" "}
-        <Link href="/free-backlinks">champion wins a backlink on a real DA 50+ site</Link> in their niche.
+        <Link href="/#pricing">champion wins a backlink on a real DA 50+ site</Link> in their niche.
       </p>
 
       <h2>3. Make one page worth linking to</h2>

@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "3mb" },
   },
   cacheComponents: true,
+  // Entering is paid now (0021): the old "free backlinks" landing page goes to pricing.
+  async redirects() {
+    return [{ source: "/free-backlinks", destination: "/#pricing", permanent: true }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

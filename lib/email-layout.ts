@@ -87,7 +87,7 @@ ${side(b, TEAL)}
 /** The three steps (Enter · Battle · Win) as small columns. */
 export function steps(): string {
   const items: [string, string, string][] = [
-    ["01", "Enter", "Free, or skip qualifying for $29."],
+    ["01", "Enter", "A guaranteed seat for $29."],
     ["02", "Battle", "1v1 votes. Every share shows you to new people."],
     ["03", "Win", "A backlink on a real DA 50+ site."],
   ];

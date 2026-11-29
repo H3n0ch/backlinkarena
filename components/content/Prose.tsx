@@ -35,7 +35,7 @@ export function Callout({ title, children }: { title: string; children: ReactNod
 /** The closing call to action on every content page. */
 export function ContentCta({
   title = "Get your first backlink by playing",
-  text = "Enter your website for free. You get a brand page with a link to your site right away, and the champion wins a backlink on a real DA 50+ site in their niche.",
+  text = "Take a seat for $29. You get a brand page with a link to your site right away, and the champion wins a backlink on a real DA 50+ site in their niche.",
 }: {
   title?: string;
   text?: string;
@@ -46,7 +46,7 @@ export function ContentCta({
       <p className="headline text-3xl sm:text-4xl">{title}</p>
       <p className="mt-3 max-w-xl text-white/75">{text}</p>
       <div className="mt-6 max-w-lg">
-        <JoinField cta="Enter free" />
+        <JoinField cta="Join" />
       </div>
       <p className="mt-4 text-sm text-white/60">
         Want links without playing?{" "}

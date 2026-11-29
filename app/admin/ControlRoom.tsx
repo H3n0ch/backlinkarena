@@ -20,7 +20,7 @@ const PATH_CHIP: Record<SeatBrand["path"], string> = {
   badge: "bg-blue-soft text-blue",
   free: "bg-paper text-muted",
 };
-const PATH_LABEL: Record<SeatBrand["path"], string> = { pass: "Paid", badge: "Badge", free: "Free" };
+const PATH_LABEL: Record<SeatBrand["path"], string> = { pass: "Paid", badge: "Badge", free: "Waitlist" };
 
 export function PathChip({ path }: { path: SeatBrand["path"] }) {
   return (

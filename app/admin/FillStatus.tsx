@@ -14,7 +14,7 @@ const KIND_STYLE: Record<Seat["kind"], string> = {
   badge: "bg-blue text-white",
   free: "bg-sun text-ink",
 };
-const KIND_LABEL: Record<Seat["kind"], string> = { pass: "Pass", badge: "Badge", free: "Free" };
+const KIND_LABEL: Record<Seat["kind"], string> = { pass: "Pass", badge: "Badge", free: "Waitlist" };
 
 /**
  * Visual fill status of the active tournament: one cell per bracket spot, who would get it
@@ -145,7 +145,7 @@ function QualifyingFill({
           <span className="text-xl text-muted">/{size}</span>
         </p>
         <p className="text-sm text-muted">
-          {guaranteed} guaranteed · {seats.length - guaranteed} free
+          {guaranteed} guaranteed · {seats.length - guaranteed} waitlist
           {seats.length > size && <> · {seats.length - size} would miss out</>}
         </p>
       </div>
@@ -262,7 +262,7 @@ function Legend() {
     <span className="flex gap-2 text-xs text-muted">
       <Chip kind="pass" /> paid $29
       <Chip kind="badge" /> badge
-      <Chip kind="free" /> voted in
+      <Chip kind="free" /> waitlist
     </span>
   );
 }

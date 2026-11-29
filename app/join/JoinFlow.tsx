@@ -97,7 +97,7 @@ export function JoinFlow() {
       });
       if (r.ok && r.data) {
         clearDraft();
-        router.push(`/dashboard?joined=${r.data.slug}${planQuery}`);
+        router.push(`/dashboard?joined=${r.data.slug}&plan=pass`);
       } else if (!r.ok && r.error === "Please log in first.") {
         // Auto-resume without a session (link opened on another device): let them retry by hand.
         if (resumed) return;

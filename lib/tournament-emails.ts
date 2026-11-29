@@ -5,7 +5,6 @@ import {
   behindEmail,
   knockoutEmail,
   matchLiveEmail,
-  qualifyingEndingEmail,
   resultsEmail,
   winnerEmail,
   type ExposureStats,
@@ -15,11 +14,8 @@ import { offerExpiresAt, PARTICIPANT_DISCOUNT, runEndedAt } from "@/lib/services
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import {
   LIVE_WINDOW_MS,
-  QUALIFYING_WARNING_MS,
-  qualifyingStandings,
   roughTimeLeft,
   shouldWarnBehind,
-  type QualifyingEntry,
 } from "@/lib/nudges";
 import { matchPath } from "@/lib/share";
 import { roundName, totalRounds } from "@/lib/time";
@@ -64,7 +60,7 @@ export async function sendTournamentEmails(): Promise<void> {
     await sendKnockouts(db);
     await sendResults(db);
     await sendMatchEmails(db);
-    await sendQualifyingEmails(db);
+    // Qualifying votes are gone (pay to play, 0021): no "qualifying ends" email any more.
   } catch (err) {
     console.error("tournament emails failed", err);
   }
@@ -391,73 +387,4 @@ async function sendMatchEmails(db: Db) {
     out.push({ to: me.email, replyTo: adminEmail(), email });
   }
   if (out.length) console.log("match emails sent", await sendEmailBatch(out), "of", out.length);
-}
-
-/** "Qualifying ends soon" to free entries, about a day before the bracket locks. */
-async function sendQualifyingEmails(db: Db) {
-  const now = Date.now();
-  const { data: ts } = await db
-    .from("tournaments")
-    .select("id, name, bracket_size, qualifying_ends_at")
-    .eq("status", "qualifying")
-    .is("paused_at", null)
-    .gt("qualifying_ends_at", new Date(now).toISOString())
-    .lte("qualifying_ends_at", new Date(now + QUALIFYING_WARNING_MS).toISOString());
-
-  for (const t of (ts ?? []) as { id: string; name: string; bracket_size: number; qualifying_ends_at: string }[]) {
-    const [{ data: entryRows }, { data: board }] = await Promise.all([
-      db
-        .from("entries")
-        .select("product_id, entry_path, seat, created_at")
-        .eq("tournament_id", t.id)
-        .is("disqualified_at", null),
-      db.rpc("qualifying_leaderboard", { p_tournament_id: t.id }),
-    ]);
-    const votesOf = new Map(
-      ((board ?? []) as { product_id: string; votes: number }[]).map((r) => [r.product_id, Number(r.votes)]),
-    );
-    const entries: QualifyingEntry[] = (
-      (entryRows ?? []) as { product_id: string; entry_path: QualifyingEntry["entryPath"]; seat: number | null; created_at: string }[]
-    ).map((e) => ({
-      productId: e.product_id,
-      entryPath: e.entry_path,
-      seat: e.seat,
-      createdAt: e.created_at,
-      votes: votesOf.get(e.product_id) ?? 0,
-    }));
-
-    const keyOf = (pid: string) => `qualifying:${t.id}:${pid}`;
-    const standings = qualifyingStandings(entries, t.bracket_size);
-    const sent = await alreadySent(db, standings.map((s) => keyOf(s.productId)));
-    if (!sent) return;
-    const due = standings.filter((s) => !sent.has(keyOf(s.productId)));
-    if (!due.length) continue;
-
-    const brands = await brandsOf(db, due.map((s) => s.productId));
-    const won = await claim(db, due.map((s) => keyOf(s.productId)));
-    const timeLeft = roughTimeLeft(new Date(t.qualifying_ends_at).getTime() - now);
-
-    const out: Outgoing[] = [];
-    for (const s of due) {
-      const b = brands.get(s.productId);
-      if (!won.has(keyOf(s.productId)) || !b?.email) continue;
-      out.push({
-        to: b.email,
-        replyTo: adminEmail(),
-        email: qualifyingEndingEmail({
-          name: b.name,
-          tournament: t.name,
-          rank: s.rank,
-          openSpots: s.openSpots,
-          inside: s.inside,
-          margin: s.margin,
-          votes: votesOf.get(s.productId) ?? 0,
-          timeLeft,
-          pageUrl: `${PUBLIC_SITE_URL}/p/${b.slug}?ref=${encodeURIComponent(b.slug)}`,
-          siteUrl: PUBLIC_SITE_URL,
-        }),
-      });
-    }
-    if (out.length) console.log("qualifying emails sent", await sendEmailBatch(out), "of", out.length, "for", t.name);
-  }
 }

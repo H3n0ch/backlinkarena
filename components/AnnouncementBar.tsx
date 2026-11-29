@@ -6,14 +6,14 @@ import { getActiveTournament, getBracket } from "@/lib/data";
 export async function AnnouncementBar() {
   const t = await getActiveTournament();
 
-  let label = "Free to enter · The winner gets a DA 50+ backlink";
+  let label = "$29 seat · The winner gets a DA 50+ backlink";
   let deadline: { text: string; to: string } | null = null;
   /** Short status tag in front of the label: what phase we're in. */
   let tag: string | null = null;
 
   if (t?.status === "qualifying" && t.qualifying_ends_at) {
     tag = "Live";
-    label = `${t.name}: qualifying is live`;
+    label = `${t.name}: seats are open`;
     deadline = { text: "Bracket locks in", to: t.qualifying_ends_at };
   } else if (t?.status === "bracket") {
     const { matches } = await getBracket(t.id);
@@ -49,7 +49,7 @@ export async function AnnouncementBar() {
           </p>
         )}
         <Link href="/#pricing" className="hidden font-bold text-red hover:underline sm:inline">
-          Skip qualifying: guaranteed spot $29 →
+          Get your seat: $29 →
         </Link>
       </div>
     </div>

@@ -1,33 +1,33 @@
 import Link from "next/link";
 import type { Comparison } from "@/content/types";
 
-// Keyword target: "betalist alternative" (+ "free betalist alternative").
+// Keyword target: "betalist alternative".
 // BetaList facts come from betalist.com/faq (checked 2026-11-25): all submissions paid, prices shown at the end of the
 // submission form, full refund if not selected, do-follow link if featured. Re-check before changing `checked`.
 export const comparison: Comparison = {
   slug: "betalist-alternative",
   competitor: "BetaList",
   title: "Backlink Arena vs BetaList",
-  seoTitle: "Free BetaList Alternative: Backlink Arena vs BetaList",
+  seoTitle: "BetaList Alternative: Backlink Arena vs BetaList",
   description:
-    "Looking for a free BetaList alternative? How Backlink Arena's 1v1 tournaments compare to a paid BetaList feature, and which one fits your startup.",
+    "Looking for a BetaList alternative? How Backlink Arena's 1v1 tournaments compare to a paid BetaList feature, and which one fits your startup.",
   checked: "2026-11-25",
   verdict:
-    "BetaList features early-stage startups to an audience of early adopters. Submissions are paid and selected by the BetaList team. Backlink Arena is free to enter: every brand gets a page right away, then plays 1v1 matchups for votes, and the champion wins a DA 50+ niche backlink. BetaList is a curated showcase; Backlink Arena is a game you can win.",
+    "BetaList features early-stage startups to an audience of early adopters. Submissions are paid and selected by the BetaList team. Backlink Arena is a flat $29 seat with no review: your brand page goes live right away, then you play 1v1 matchups for votes, and the champion wins a DA 50+ niche backlink. BetaList is a curated showcase; Backlink Arena is a game you can win.",
   rows: [
     {
       label: "Cost",
-      us: "Free (or $29 to skip qualifying)",
+      us: "$29 for a guaranteed seat in one tournament",
       them: "Paid; plans shown at the end of the submission form",
     },
     {
       label: "Getting listed",
-      us: "Your brand page goes live as soon as you enter",
+      us: "Your brand page goes live as soon as you pay",
       them: "Reviewed and selected by the BetaList team",
     },
     {
       label: "If you're not accepted",
-      us: "Everyone who enters gets a brand page",
+      us: "No review: every paid brand gets a seat and a brand page",
       them: "Full refund if not selected",
     },
     {
@@ -51,7 +51,7 @@ export const comparison: Comparison = {
     "You'd rather pay for a curated feature than rally votes.",
   ],
   chooseUs: [
-    "You want to start free and have a page with a link to your site today.",
+    "You want a guaranteed seat and a page with a link to your site today, with no review.",
     "You're happy to share your matchup and rally your audience for votes.",
     "You want a shot at a backlink on a strong site in your niche.",
   ],
@@ -65,8 +65,8 @@ export const comparison: Comparison = {
         do-follow link.
       </p>
       <p>
-        Backlink Arena works differently. Entering is free and your brand page, with a link to your site, goes live
-        straight away. Then you play: brands are paired 1v1, each matchup runs for a set time, and the brand with more
+        Backlink Arena works differently. A seat costs $29, there is no review, and your brand page, with a link to your
+        site, goes live straight away. Then you play: brands are paired 1v1, each matchup runs for a set time, and the brand with more
         votes moves on. The champion wins a backlink on a real DA 50+ site in their niche, placed by hand.
       </p>
 
@@ -88,7 +88,7 @@ export const comparison: Comparison = {
   faq: [
     {
       q: "Is Backlink Arena free?",
-      a: "Yes. Entering and voting are free. Want to skip qualifying? Pay $29 for a guaranteed spot in one tournament.",
+      a: "Voting is free. Playing costs $29 for a guaranteed seat in one tournament. You can also sign up and wait on the waitlist: seats paid brands leave open go to it in signup order.",
     },
     {
       q: "Is BetaList free?",

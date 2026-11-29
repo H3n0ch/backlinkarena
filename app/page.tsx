@@ -90,12 +90,11 @@ function Hero() {
         className="pointer-events-none absolute inset-x-0 -top-10 -z-10 mx-auto h-80 max-w-2xl rounded-full bg-[radial-gradient(closest-side,rgb(249_115_22/0.28),rgb(225_29_72/0.12)_55%,transparent)] blur-2xl"
       />
       <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-red/20 bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-widest text-red-dark shadow-sm backdrop-blur">
-        <span className="h-1.5 w-1.5 rounded-full bg-[image:var(--grad-brand)]" /> DA 50+ backlinks · Free to enter
+        <span className="h-1.5 w-1.5 rounded-full bg-[image:var(--grad-brand)]" /> DA 50+ backlinks · $29 to play
       </span>
       <h1 className="headline text-5xl sm:text-7xl">
         Battle for{" "}
         <span className="text-gradient animate-shimmer">
-          free{" "}
           {/* nowrap keeps the logo on the same line as "backlinks." */}
           <span className="whitespace-nowrap">
             backlinks.
@@ -117,9 +116,6 @@ function Hero() {
 
       <div className="relative mx-auto mt-7 max-w-lg">
         <JoinField cta="Join" />
-        <span className="text-gradient pointer-events-none absolute -right-2 -top-7 hidden rotate-6 font-display text-lg font-extrabold italic sm:block">
-          Free ↓
-        </span>
       </div>
 
       <Suspense fallback={<div className="mt-5 h-10" />}>
@@ -349,7 +345,7 @@ function Pricing() {
     <section id="pricing" className="mx-auto mt-24 max-w-5xl scroll-mt-20 px-4">
       <p className="text-gradient mx-auto w-fit text-center text-xs font-bold uppercase tracking-widest">Pricing</p>
       <h2 className="headline mt-2 text-center text-4xl sm:text-5xl">
-        Skip qualifying, get <span className="text-gradient">your seat</span>
+        One price, <span className="text-gradient">your seat</span>
       </h2>
       <p className="mx-auto mt-3 max-w-lg text-center text-muted">
         Straight into the bracket. It never adds a single vote inside a match.
@@ -374,14 +370,6 @@ function Pricing() {
           </Link>
         </div>
       </div>
-
-      <p className="mt-6 text-center text-sm text-muted">
-        Not ready to pay?{" "}
-        <Link href="/join" className="font-semibold underline">
-          Join free and try to get voted in
-        </Link>
-        .
-      </p>
     </section>
   );
 }
@@ -390,12 +378,12 @@ function Pricing() {
 
 const FAQ = [
   {
-    q: "Is it really free?",
-    a: "Yes. Entering is free: your site gets a brand page and goes on the qualifying list, where the most-voted brands win seats in the bracket. Want to skip qualifying? Pay $29 for a guaranteed spot in one tournament. Voting is always free.",
+    q: "Do I have to pay to play?",
+    a: "Yes. A seat in a tournament costs $29, one-time, and your brand page goes live right away. You can also sign up without paying and wait on the waitlist: if paid brands don't fill the bracket, the open seats go to the waitlist in signup order. Voting is always free.",
   },
   {
     q: "How does a tournament work?",
-    a: "16 brands get a seat in the bracket: guaranteed spots first, then the most-voted free entries. Then it's knockout: round of 16, quarterfinals, semifinals, final. Each matchup runs for a set time, and the brand with more votes moves on.",
+    a: "16 brands get a seat in the bracket: paid spots first, then the waitlist in signup order. Then it's knockout: round of 16, quarterfinals, semifinals, final. Each matchup runs for a set time, and the brand with more votes moves on.",
   },
   {
     q: "What exactly does the winner get?",
@@ -407,11 +395,11 @@ const FAQ = [
   },
   {
     q: "Can I buy votes?",
-    a: "No. Think of it like priority boarding: you get on faster, but everyone flies on the same plane. Paying $29 only skips qualifying and gets you into the bracket. It never adds votes to a matchup. Every visitor gets one vote per matchup, no sign-up needed, and you can't vote in a matchup you're part of.",
+    a: "No. Think of it like priority boarding: you get on faster, but everyone flies on the same plane. Paying $29 only gets you into the bracket. It never adds votes to a matchup. Every visitor gets one vote per matchup, no sign-up needed, and you can't vote in a matchup you're part of.",
   },
   {
     q: "How do I get a seat?",
-    a: "Pay $29 for a guaranteed spot: your seat is secured right away. Or join free and collect votes on the qualifying list. The most-voted brands fill the seats that are left.",
+    a: "Pay $29 for a guaranteed spot: your seat is secured right away. Seats paid brands leave open go to the waitlist, first come first served.",
   },
   {
     q: "Why would I get exposure if I lose?",

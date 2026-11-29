@@ -37,7 +37,6 @@ export function Footer() {
           <Link href="/services">Services</Link>
           <Link href="/sponsor">Sponsor</Link>
           <Link href="/winners">Winners</Link>
-          <Link href="/free-backlinks">Free backlinks</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/compare">Compare</Link>
           <Link href="/founders">Our story</Link>
